@@ -2,27 +2,39 @@
   "name": "nextjs-quick-api",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "yarn@4.19.0",
+  "engines": {
+    "node": ">=22.19.0"
+  },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
+    "dev": "yarn cf:typegen && wrangler d1 migrations apply DB --local && next dev",
+    "build": "yarn cf:typegen && next build",
+    "preview": "opennextjs-cloudflare build && wrangler d1 migrations apply DB --local && opennextjs-cloudflare preview",
+    "deploy": "bash scripts/deploy.sh",
+    "typecheck": "yarn cf:typegen && next typegen && tsc --noEmit",
+    "cf:typegen": "wrangler types --env-interface CloudflareEnv --include-main-module=false cloudflare-env.d.ts",
+    "helper": "bash scripts/helper.sh",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,css,md}\""
   },
   "dependencies": {
-    "@emotion/react": "^11.0.0",
-    "@emotion/styled": "^11.0.0",
-    "@material-ui/core": "^4.11.0",
-    "@material-ui/icons": "^4.9.1",
-    "@rebass/forms": "^4.0.6",
-    "body-parser": "^1.19.0",
-    "formik": "^2.2.5",
-    "mongodb": "^3.6.3",
-    "next": "10.0.1",
-    "next-connect": "^0.9.1",
-    "react": "17.0.1",
-    "react-dom": "17.0.1",
-    "react-transition-group": "^4.4.1",
-    "rebass": "^4.0.7",
-    "shortid": "^2.2.16",
-    "yup": "^0.29.3"
+    "@fontsource/barlow": "5.3.1",
+    "@fontsource/cutive-mono": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@opennextjs/cloudflare": "1.21.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "small-currents-design": "github:jforaker/small-currents-design#v1.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "prettier": "3.10.2",
+    "typescript": "6.0.3",
+    "wrangler": "4.173.1"
+  },
+  "resolutions": {
+    "@node-minify/terser/terser": "5.51.4"
   }
 }

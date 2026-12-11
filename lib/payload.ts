@@ -1,0 +1,2 @@
+export const MAX_PAYLOAD_KIB = 200;
+export const MAX_PAYLOAD_BYTES = MAX_PAYLOAD_KIB * 1024;

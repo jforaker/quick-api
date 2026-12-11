@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "quick-api",
+  "main": ".open-next/worker.js",
+  "preview_urls": false,
+  "compatibility_date": "2026-12-11",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".open-next/assets",
+  },
+  "ratelimits": [
+    {
+      "name": "CREATE_RATE_LIMIT",
+      "namespace_id": "1342723290",
+      "simple": { "limit": 30, "period": 60 },
+    },
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "quick-api",
+      "database_id": "4bc8387b-3730-4834-9c24-b3b22e7c4727",
+    },
+  ],
+}

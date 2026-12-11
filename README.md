@@ -1,65 +1,41 @@
-# nextjs-quick-api
+# Quick API
 
-<br />
+Paste sample JSON into the editor to create a public mock endpoint for frontend development. The endpoint serves the submitted JSON directly and supports cross-origin requests.
 
-## _A remote API, quickly._
+## Local development
 
-### Check it out <a href="https://nextjs-quick-api.vercel.app/">here</a>
+Use Node 24 and Corepack. `yarn dev` applies the migration to a local D1 database before starting Next.js. `yarn preview` builds the Worker and runs it locally with the same D1 data.
 
-<br />
-
-This project is meant to help frontend developers who need to test a remote endpoint quickly.
-
-Just paste in your sample API response and get a remote url for free.
-
-Super helpful while developing apps, when your backend might not be ready in time for frontend consumption. Just ask your backend teammate for a sample JSON structure and paste it in. Now you can use chrome devtools to throttle and test all of those button states that you've been working on!
-
-_Note:_ local development requires a local instance of `mongod` to be running. Alternatively, you may add your own configuration for `DB_URL` and `DB_PASS` with remote service in `/db/index.js`
-<br>
-<br>
-
----
-
-<br>
-<br>
-
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
-
-## Getting Started
-
-First, run the development server:
-
-```bash
-npm run dev
-# or
+```sh
+nvm install
+nvm use
+corepack enable
+yarn install
 yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). Run `yarn helper` for the command guide.
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+## API
 
-## Learn More
+```sh
+# Create an endpoint. The response looks like {"id":"…"}.
+curl http://localhost:3000/api/objects \
+  --json '{"status":"ok","items":[]}'
 
-To learn more about Next.js, take a look at the following resources:
+# Read the original JSON using the returned ID.
+curl 'http://localhost:3000/api/objects?id=REPLACE_WITH_ID'
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Send raw JSON with `Content-Type: application/json` to `POST /api/objects`. Objects, arrays, strings, numbers, booleans, and `null` are accepted, up to 200 KiB. The editor and command-line clients can create endpoints. Cloudflare applies an approximate limit of 30 submissions per minute per IP address in each location. Cross-origin browser requests can read endpoints. Anyone with the URL can read the response. Use sample data only.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## Cloudflare
 
-## Deploy on Vercel
+`yarn deploy` builds with OpenNext, applies pending D1 migrations, and publishes the Worker through Wrangler. The existing `quick-api` D1 database is bound as `DB` in `wrangler.jsonc`. Use `yarn deploy --dry-run` to validate the bundle locally.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/import?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```sh
+yarn wrangler whoami
+yarn deploy
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
-
----
-
-<br/>
-
-### Caveats
-
-If you really really want to deploy this, you'll need to set up a remote Mongo DB that matches the url scheme in `db/index.js`
-
-Otherwise, running a local `mongod` should suffice for local develpment
+To deploy from a different Cloudflare account, run `yarn wrangler d1 create quick-api` and replace `database_id` in `wrangler.jsonc` with the returned ID. Keep the binding named `DB`.
